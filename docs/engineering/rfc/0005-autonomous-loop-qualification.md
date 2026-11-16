@@ -316,6 +316,12 @@ Implementation standing is PARTIAL_ALIVE: admit/refuse paths witnessed in this e
 multi-episode recurrence (Recurrence across `parentEpisode`/`predecessor` edges) is
 UNSUPPORTED until a second episode derives its WorkOrders from this one's receipts.
 
+Registry well-formedness is enforced structurally by `scripts/check-rfc-standing.py`
+(court 4, the RFC-0005 registry court): every `R0xx` requirement in
+`0005-autonomous-loop-requirements.json` must carry non-empty `requirement`,
+`falsifier` and `executable_check` fields, with unique ids and a versioned registry
+envelope (`registry_id`, `version`, `requirements`); violations refuse with exit 1.
+
 ## 11. Historical evidence vs current conformance (operational)
 
 `Receipt[n]` feeds `Reobserve[n+1]`; it never skips it. Conformance of the loop at time
